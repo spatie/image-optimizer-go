@@ -231,7 +231,7 @@ func TestNativeArgumentsErrorsAndDeadline(t *testing.T) {
 	}
 	name := b.BinaryName
 	b.BinaryName = "missing-image-optimizer-binary"
-	if err := chain.Optimize(context.Background(), path); !errors.Is(err, os.ErrNotExist) {
+	if err := chain.Optimize(context.Background(), path); !errors.As(err, &process) || (!errors.Is(err, os.ErrNotExist) && !errors.Is(err, exec.ErrNotFound)) {
 		t.Fatalf("missing binary = %v", err)
 	}
 	b.BinaryName = name
