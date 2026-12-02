@@ -1,6 +1,6 @@
 ---
 title: v1
-slogan: {{description_quoted}}
-githubUrl: https://github.com/{{owner}}/{{repository}}
+slogan: "Easily optimize images using Go"
+githubUrl: https://github.com/spatie/image-optimizer-go
 branch: main
 ---
