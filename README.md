@@ -7,8 +7,9 @@
 This package can optimize PNGs, JPGs, WEBPs, AVIFs, SVGs and GIFs by running them through a chain of various image optimization tools.
 
 ```go
-chain := imageoptimizer.New()
-err := chain.Optimize(ctx, "image.jpg")
+func optimize(ctx context.Context) error {
+    return imageoptimizer.New().Optimize(ctx, "image.jpg")
+}
 ```
 
 The image will be overwritten by an optimized version which should be smaller. Only tools for the detected image format are run. Missing binaries and optimizer failures are logged and ignored by default.
@@ -39,12 +40,14 @@ import (
     imageoptimizer "github.com/spatie/image-optimizer-go"
 )
 
-chain := imageoptimizer.New()
-chain.Throws = true
-err := chain.OptimizeTo(context.Background(), "original.jpg", "optimized.jpg")
+func optimizeCopy(ctx context.Context) error {
+    chain := imageoptimizer.New()
+    chain.Throws = true
+    return chain.OptimizeTo(ctx, "original.jpg", "optimized.jpg")
+}
 ```
 
-The source remains untouched when using `OptimizeTo`. Handle `err` in your application. Without `Throws`, optimizer failures are logged and the chain continues. Validation and copy errors always return.
+The source remains untouched when using `OptimizeTo`. Without `Throws`, optimizer failures are logged and the chain continues. Validation and copy errors always return.
 
 Use `NewChain` for a custom chain, `NewWithQuality` to change quality, and the exported `Optimizer` interface for binary or API-based implementations. Options are literal argument slices, not shell fragments.
 

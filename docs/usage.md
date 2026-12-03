@@ -6,8 +6,9 @@ weight: 3
 This is the default way to use the package:
 
 ```go
-chain := imageoptimizer.New()
-err := chain.Optimize(ctx, "image.jpg")
+func optimize(ctx context.Context) error {
+    return imageoptimizer.New().Optimize(ctx, "image.jpg")
+}
 ```
 
 The image will be overwritten by an optimized version which should be smaller. The package automatically decides which tools can handle the image. Missing binaries are logged like other optimizer failures and skipped by default.
@@ -15,7 +16,7 @@ The image will be overwritten by an optimized version which should be smaller. T
 To keep the original image, use `OptimizeTo`:
 
 ```go
-err := chain.OptimizeTo(ctx, "original.jpg", "optimized.jpg")
+return imageoptimizer.New().OptimizeTo(ctx, "original.jpg", "optimized.jpg")
 ```
 
 The source remains untouched. Both paths must be local files or local `file://` URLs and the destination directory must exist. Input and output must not name the same file, including hard links and symlinks. Unsupported formats pass through unchanged.
@@ -28,7 +29,7 @@ You can set the maximum time each individual optimizer in a chain can use:
 
 ```go
 chain.Timeout = 10 * time.Second
-err := chain.Optimize(ctx, "image.jpg")
+return chain.Optimize(ctx, "image.jpg")
 ```
 
 The default is 60 seconds per optimizer. Zero disables that deadline. AVIF decode and encode share one deadline. Custom optimizers must honor the supplied context. Go cannot forcibly interrupt application code that ignores it. A canceled caller context always stops the chain, even in continue mode.
@@ -39,7 +40,7 @@ By default, when an optimizer fails, the failure is logged and the chain simply 
 
 ```go
 chain.Throws = true
-err := chain.Optimize(ctx, "image.jpg")
+return chain.Optimize(ctx, "image.jpg")
 ```
 
 Set `Throws` to false for the default log-and-continue behavior. Or supply an error handler to decide for yourself. The handler receives the error, the optimizer that failed and the image being optimized. Return nil to continue, or an error to abort:
