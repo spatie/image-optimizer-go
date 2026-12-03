@@ -15,8 +15,8 @@ The image will be overwritten by an optimized version which should be smaller. T
 
 Here are some [example conversions](example-conversions.md) that have been done by this package.
 
-Import `context` and `github.com/spatie/image-optimizer-go` as `imageoptimizer`. Examples return errors to the caller.
+Import `context` and `github.com/spatie/image-optimizer-go` as `imageoptimizer`.
 
-This is the Go port of [spatie/image-optimizer](https://github.com/spatie/image-optimizer). It has no Go module dependencies and does not require PHP or Laravel.
+This is the Go version of [spatie/image-optimizer](https://github.com/spatie/image-optimizer).
 
 Start with [installation and setup](installation-and-setup.md), then read [usage](usage.md).

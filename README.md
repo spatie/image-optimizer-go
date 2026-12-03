@@ -49,7 +49,7 @@ func optimizeCopy(ctx context.Context) error {
 
 The source remains untouched when using `OptimizeTo`. Without `Throws`, optimizer failures are logged and the chain continues. Validation and copy errors always return.
 
-Use `NewChain` for a custom chain, `NewWithQuality` to change quality, and the exported `Optimizer` interface for binary or API-based implementations. Options are literal argument slices, not shell fragments.
+You can set the maximum time each optimizer can use with `chain.Timeout`. Use `NewChain` to choose the optimizers yourself, or implement `Optimizer` to add another command line utility or an optimization API.
 
 See the [documentation](https://spatie.be/docs/image-optimizer-go/v1/introduction), including [usage and customization](docs/usage.md), [which tools will do what](docs/which-tools-will-do-what.md), [logging](docs/logging-the-optimization-process.md) and [example conversions](docs/example-conversions.md).
 
